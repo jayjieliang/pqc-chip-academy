@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Jay Liang">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PQC 芯片学院</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+/* VOICE everyday learning: a calm, exact course site for EE graduates heading into PQC IP work
+   IDEA a metro map: three lines (入门 blue, 进阶 amber, 高级 red) and a green PQC-IP case line; modules are stations, cross-links are interchanges
+   PICTURE the full course map drawn as a metro diagram on the home page; every module page carries its own line strip
+   COLOUR white ground, black ink, line colours blue/amber/red/green; night #0e1116
+   TYPE Figtree 800 for titles, Figtree + system CJK for text
+   LAYOUT title band across the top, map full width under it; module pages: header band in the line colour, content column + side rail of links */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#e9edf2);--mut:light-dark(#5a6270,#9aa3b2);--line:light-dark(#e3e6ea,#262c36);--panel:light-dark(#f6f7f9,#161b23);--blue:#0a5cff;--amber:#ffb400;--red:#e6261f;--green:#00a05a;--l1:var(--blue);--l2:var(--amber);--l3:var(--red);--case:var(--green);--hl:light-dark(#fff4cc,#3a3010)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Figtree,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(22px,2.6vw,28px);margin-top:1.4em}
+h3{font-size:18px;margin-top:1.1em}
+p{margin:.4em 0 .8em}
+code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--panel);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--panel);padding:12px 14px;border-radius:8px;font-size:13.5px;line-height:1.5;border:1px solid var(--line)}
+pre code{background:none;padding:0}
+button,select,input,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:8px;padding:8px 10px;min-height:40px}
+input[type=range]{padding:0;border:0;accent-color:var(--ink);min-height:32px;width:100%}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{border:1.5px solid var(--ink);background:var(--bg);border-radius:999px;padding:8px 16px;min-height:40px;font-weight:600}
+.btn:hover{background:var(--panel)}
+.btn.on{background:var(--ink);color:var(--bg)}
+.btn.sm{padding:4px 12px;min-height:34px;font-size:14px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.nowrap{white-space:nowrap}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding:8px max(3vw,16px);flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo i{display:inline-block;width:22px;height:22px;border-radius:50%;border:5px solid var(--ink);background:var(--bg)}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1 1 auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px;white-space:nowrap}
+.nav a:hover,.nav a.on{background:var(--panel)}
+.nav a.on{font-weight:800}
+.srch{position:relative;flex:0 1 260px}
+.srch input{width:100%;padding-left:12px}
+.res{position:absolute;right:0;top:46px;width:min(520px,92vw);max-height:70vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:6px;display:none;z-index:30}
+.res.show{display:block}
+.res a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none}
+.res a:hover,.res a.sel{background:var(--panel)}
+.res b{font-weight:600}
+.res span{display:block;font-size:13px;color:var(--mut)}
+@media(max-width:700px){.srch{flex:1 1 100%;order:3}.nav{order:2;flex-basis:100%}.top{position:static}.layers{position:static}.rail{position:static}}
+/* chips & tags */
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px;text-decoration:none;margin:2px 4px 2px 0;white-space:nowrap;background:var(--bg)}
+a.chip:hover{border-color:var(--ink)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.l1{--c:var(--l1)}.l2{--c:var(--l2)}.l3{--c:var(--l3)}.lc{--c:var(--case)}
+.dot{background:var(--c,var(--ink))}
+.mlink{display:inline-flex;align-items:baseline;gap:5px;text-decoration:none;border-bottom:2px solid var(--c);font-weight:600;white-space:nowrap}
+.mlink .dot{align-self:center}
+.term{all:unset;cursor:help;border-bottom:1.5px dotted currentColor}
+.term:focus-visible{outline:2px solid var(--blue)}
+.term.chip{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:14px}
+.pop{position:absolute;z-index:40;max-width:min(360px,90vw);background:var(--bg);border:1.5px solid var(--ink);border-radius:12px;padding:12px 14px;box-shadow:0 12px 30px rgba(0,0,0,.2);font-size:15px}
+.pop b{font-size:16px}
+/* home */
+.hero{border-bottom:1px solid var(--line)}
+.hero .lead{font-size:18px;max-width:62ch}
+.mapbox{position:relative;height:clamp(420px,46vw,560px);margin-top:8px}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.mapbox svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.st{cursor:pointer}
+.st:hover circle.o,.st:focus circle.o{stroke-width:7}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:28px;height:6px;border-radius:3px;background:var(--c)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg);text-decoration:none;display:block}
+a.card:hover{border-color:var(--ink)}
+.card h3{margin-top:0}
+.card .k{font-size:13px;color:var(--mut)}
+.lvband{border-top:8px solid var(--c)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.fig1{border-left:4px solid var(--case);padding:4px 12px}
+.fig1 b{display:block;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.1;white-space:nowrap}
+.fig1 span{font-size:14px;color:var(--mut)}
+/* module page */
+.mhead{background:var(--c);color:#fff}
+.mhead.l2{color:#111}
+.mhead a{color:inherit}
+.mhead .crumb{font-size:14px;opacity:.9}
+.mhead h1{margin:.2em 0 .3em}
+.mhead .hook{font-size:18px;max-width:70ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:10px}
+.strip{display:flex;align-items:center;gap:0;margin-top:16px;overflow-x:auto;padding:6px 0}
+.strip a{flex:none;display:flex;flex-direction:column;align-items:center;text-decoration:none;font-size:12px;width:56px;position:relative}
+.strip a::before{content:"";position:absolute;top:9px;left:0;right:0;height:5px;background:currentColor;opacity:.55}
+.strip a:first-child::before{left:50%}.strip a:last-child::before{right:50%}
+.strip a i{width:22px;height:22px;border-radius:50%;background:var(--bg);border:4px solid currentColor;z-index:1}
+.strip a.cur i{background:currentColor;box-shadow:0 0 0 4px rgba(255,255,255,.5)}
+.strip a.done i{background:currentColor}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(20px,3vw,48px);align-items:start}
+.rail{position:sticky;top:76px;display:flex;flex-direction:column;gap:14px}
+.rail .card{padding:14px 16px}
+.rail h4{margin:0 0 6px;font-size:15px}
+@media(max-width:960px){.cols{grid-template-columns:minmax(0,1fr)}.rail{position:static}}
+.layers{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 4px;position:sticky;top:60px;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
+.layers .lab{font-size:14px;color:var(--mut);margin-right:4px}
+.pt{border-top:1px solid var(--line);padding:14px 0 6px}
+.pt h3{margin:0 0 6px;display:flex;gap:10px;align-items:baseline}
+.pt h3 .n{font-size:14px;color:var(--mut);font-weight:600;white-space:nowrap}
+.ly{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:4px 12px;margin:6px 0}
+.ly .tag{font-size:13px;font-weight:800;border-radius:6px;padding:2px 6px;height:max-content;text-align:center;white-space:nowrap}
+.ly .tag.a{background:color-mix(in srgb,var(--blue) 14%,transparent);color:light-dark(#0a3fb0,#8fb3ff)}
+.ly .tag.b{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.ly .tag.c{background:color-mix(in srgb,var(--green) 16%,transparent);color:light-dark(#006b3c,#6ee0a8)}
+.ly>div p:first-child{margin-top:0}
+.box{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;background:var(--bg)}
+.box.case{border-color:var(--case)}
+.box.job{border-color:var(--ink)}
+.box h3{margin-top:0}
+.tool{border:1.5px solid var(--ink);border-radius:14px;padding:16px 18px;margin:18px 0}
+.tool>h3{margin-top:0}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:8px 0}
+.ctl label{display:flex;flex-direction:column;font-size:14px;gap:2px;min-width:120px}
+.ctl label.grow{flex:1 1 220px}
+.out{font-variant-numeric:tabular-nums}
+.big{font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.1}
+.fig{position:relative;min-height:300px}
+.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.ok{color:var(--green);font-weight:800}
+.bad{color:var(--red);font-weight:800}
+.bar{display:grid;grid-template-columns:minmax(7em,13em) minmax(0,1fr) 6.5em;gap:8px;align-items:center;font-size:14px;margin:3px 0}
+.bar .b{height:18px;border-radius:3px;background:var(--c,var(--ink))}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-weight:800;font-size:14px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.quiz .q{border-top:1px solid var(--line);padding:12px 0}
+.quiz .opts{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.quiz .opts button{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;min-height:44px}
+.quiz .opts button:hover{border-color:var(--ink)}
+.quiz .opts button.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent)}
+.quiz .opts button.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}
+.quiz .ex{font-size:15px;margin-top:6px;display:none}
+.quiz .q.done .ex{display:block}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.steps button{min-width:40px;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:800}
+.steps button.on{background:var(--case);border-color:var(--case);color:#fff}
+.ip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.ip div{border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13px;line-height:1.3;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;transition:background .25s,border-color .25s}
+.ip div.sec{border-style:dashed;border-color:#e0118f88}
+.ip div.on{background:var(--case);border-color:var(--case);color:#fff;font-weight:800}
+.ip div.w2{grid-column:span 2}
+.figbox{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;background:var(--bg)}
+.figbox .sv{overflow-x:auto}
+.figbox svg{display:block;width:100%;min-width:520px;height:auto}
+.figbox svg text{font-family:inherit}
+.figbox h4{margin:0 0 6px;font-size:16px}
+.figbox p{margin:6px 0 0;font-size:15px}
+@media(max-width:520px){.ip{grid-template-columns:repeat(2,minmax(0,1fr))}.ip div.w2{grid-column:span 2}}
+.matrix td{text-align:center;padding:4px}
+.matrix td.h{text-align:left;white-space:nowrap}
+.matrix i{display:inline-block;width:16px;height:16px;border-radius:4px;background:var(--c,var(--ink))}
+.alpha{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.gl dt{font-weight:800;margin-top:12px}
+.gl dt small{font-weight:400;color:var(--mut);margin-left:6px}
+.gl dd{margin:2px 0 0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.path{border-left:6px solid var(--c);padding:4px 0 4px 16px;margin:16px 0}
+.path ol{padding-left:1.2em;margin:6px 0}
+.path li{margin:6px 0}
+.foot{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.prog{display:inline-flex;align-items:center;gap:8px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mut);flex:none}.ly{grid-template-columns:minmax(0,1fr)}.ly .tag{justify-self:start}.bar{grid-template-columns:7em minmax(0,1fr) 5.5em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="#home"><i></i>PQC 芯片学院</a>
+<nav class="nav" id="nav">
+<a href="#basics">图解基础</a><a href="#level-1">入门</a><a href="#level-2">进阶</a><a href="#level-3">高级</a><a href="#paths">岗位路径</a><a href="#lab">实验工具</a><a href="#topics">主题</a><a href="#standards">标准</a><a href="#glossary">术语</a><a href="#sources">资料</a><a href="#disciplines">学科</a><a href="#board">留言板</a>
+</nav>
+<div class="srch"><input id="q" type="search" placeholder="搜索模块、术语、标准…" autocomplete="off" aria-label="搜索"><div class="res" id="res"></div></div>
+</div></header>
+<main id="app"><div class="band"><div class="wrap"><h1>PQC 芯片学院</h1><p>正在加载课程内容…</p></div></div></main>
+<footer class="band foot"><div class="wrap">面向电子工程本科毕业水平的后量子密码（PQC）芯片课程 · 贯穿案例为项目 PQC-IP（Standard 档，v1.0-rc）。规格中的面积与时延均为架构级估算（±30%）。学习进度只保存在本浏览器中。<br>作者：Jay Liang · 联系邮箱：<a href="mailto:jayliang.san@gmail.com">jayliang.san@gmail.com</a></div></footer>
+<script src="data-l1.js"></script>
+<script src="data-l2.js"></script>
+<script src="data-l3.js"></script>
+<script src="data-meta.js"></script>
+<script src="figs.js"></script>
+<script src="tools.js"></script>
+<script src="board.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
