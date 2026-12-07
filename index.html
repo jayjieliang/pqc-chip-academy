@@ -197,7 +197,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <div class="srch"><input id="q" type="search" placeholder="搜索模块、术语、标准…" autocomplete="off" aria-label="搜索"><div class="res" id="res"></div></div>
 </div></header>
 <main id="app"><div class="band"><div class="wrap"><h1>PQC 芯片学院</h1><p>正在加载课程内容…</p></div></div></main>
-<footer class="band foot"><div class="wrap">面向电子工程本科毕业水平的后量子密码（PQC）芯片课程 · 贯穿案例为项目 PQC-IP（Standard 档，v1.0-rc）。规格中的面积与时延均为架构级估算（±30%）。学习进度只保存在本浏览器中。<br>作者：Jay Liang · 联系邮箱：<a href="mailto:jayliang.san@gmail.com">jayliang.san@gmail.com</a></div></footer>
+<footer class="band foot"><div class="wrap">面向电子工程本科毕业水平的后量子密码（PQC）芯片课程 · 贯穿案例为项目 PQC-IP（Standard 档，v1.0-rc）。规格中的面积与时延均为架构级估算（±30%）。学习进度只保存在本浏览器中。本站用 GoatCounter 做匿名访问统计，不使用 Cookie，不记录个人身份。<br>作者：Jay Liang · 联系邮箱：<a href="mailto:jayliang.san@gmail.com">jayliang.san@gmail.com</a></div></footer>
 <script src="data-l1.js"></script>
 <script src="data-l2.js"></script>
 <script src="data-l3.js"></script>
@@ -206,5 +206,11 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <script src="tools.js"></script>
 <script src="board.js"></script>
 <script src="app.js"></script>
+<!-- 访问统计：GoatCounter（匿名、无 Cookie） -->
+<script>
+(function(){var last='';function send(){var gc=window.goatcounter;if(!gc||!gc.count)return;var p='/'+((location.hash||'#home').slice(1)||'home');if(p===last)return;last=p;setTimeout(function(){var h=document.querySelector('main h1, h1');gc.count({path:p,title:(h?h.textContent.trim():'')+' · PQC 芯片学院'})},400)}
+window.addEventListener('hashchange',send);window.__gcReady=send})();
+</script>
+<script data-goatcounter="https://pqc-chip-academy.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js" onload="window.__gcReady&&window.__gcReady()"></script>
 </body>
 </html>
